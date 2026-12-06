@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="SILICON EXPRESS — A cinematic procedural miniature railway civilization inside a desktop computer."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0e13'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23d9a44e' stroke-width='2.5'/%3E%3Cpath d='M16 46h32M20 40h24M24 46l-4 8M40 46l4 8' stroke='%23c88242' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='19' y='16' width='26' height='22' rx='5' fill='%231b2029' stroke='%23e8c074' stroke-width='2.5'/%3E%3Crect x='24' y='21' width='16' height='8' rx='2' fill='%23f5c86b'/%3E%3Ccircle cx='25' cy='33' r='2.2' fill='%23ffe4a8'/%3E%3Ccircle cx='39' cy='33' r='2.2' fill='%23ffe4a8'/%3E%3C/svg%3E"
+    />
+    <title>SILICON EXPRESS — The Hidden World Inside Your Computer</title>
+    <style>
+      #boot-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: radial-gradient(circle at 50% 42%, rgba(20, 18, 16, 0.62) 0%, rgba(8, 9, 12, 0.82) 72%);
+        color: #f3ede2;
+        font-family: Inter, "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+        transition: opacity 0.35s ease;
+      }
+      #boot-overlay.is-hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .boot-card {
+        max-width: 22rem;
+        padding: 1.35rem 1.45rem 1.2rem;
+        border: 1px solid rgba(217, 164, 78, 0.28);
+        border-radius: 12px;
+        background: rgba(12, 14, 18, 0.88);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+        text-align: center;
+      }
+      .boot-title {
+        margin: 0 0 0.35rem;
+        color: #ebd08c;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .boot-status {
+        margin: 0 0 0.85rem;
+        font-size: 0.95rem;
+        font-weight: 500;
+      }
+      .boot-hint {
+        margin: 0 0 1rem;
+        color: rgba(235, 226, 210, 0.7);
+        font-size: 0.8rem;
+        line-height: 1.45;
+      }
+      .boot-dismiss {
+        appearance: none;
+        border: 1px solid rgba(217, 164, 78, 0.4);
+        border-radius: 999px;
+        background: transparent;
+        color: #ebd08c;
+        padding: 0.4rem 0.95rem;
+        font: inherit;
+        font-size: 0.75rem;
+        letter-spacing: 0.06em;
+        cursor: pointer;
+      }
+      .boot-dismiss:hover,
+      .boot-dismiss:focus-visible {
+        border-color: rgba(236, 198, 128, 0.8);
+        outline: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app" role="application" aria-label="Silicon Express 3D Miniature Railway Simulation">
+      <div id="canvas-host"></div>
+      <div id="ui-root"></div>
+    </div>
+    <div id="boot-overlay" role="status" aria-live="polite" aria-label="Loading Silicon Express">
+      <div class="boot-card">
+        <p class="boot-title">Silicon Express</p>
+        <p class="boot-status" id="boot-status">Loading the miniature railway…</p>
+        <p class="boot-hint">
+          Drag to look around. Scroll to zoom. Click a train, signal, or switch to inspect it. Quality and cameras are in the panel.
+        </p>
+        <button type="button" class="boot-dismiss" id="boot-dismiss">Continue</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

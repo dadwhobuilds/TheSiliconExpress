@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.vite/
+playwright-report/
+test-results/
+*.local
+.DS_Store
+Thumbs.db
+*.log
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+
+# Local media and office files (including untracked showcase/KYC files on the author machine)
+*.mp4
+*.webm
+*.pptx
+
+# Local captures that should not be committed
+/captures/
+/recordings/
+screenshots/_local/
